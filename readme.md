@@ -1,49 +1,51 @@
-# Handwritten Digit Classification using TensorFlow (MNIST)
+# Handwritten Digit Classification using TensorFlow and MNIST
 
-    This project implements a basic neural network to classify handwritten digits (0–9) using the MNIST dataset and TensorFlow/Keras. The model is trained on grayscale 28×28 images and evaluated using accuracy as the primary metric.
-
-## What This Project Actually Does
-
-    Loads the MNIST dataset from Keras
-
-    Normalizes pixel values to [0, 1]
-
-    Trains a fully connected neural network
-
-    Evaluates classification accuracy
-
-    Visualizes sample training and test images
+This project trains a basic neural network on the MNIST handwritten digit dataset. The model learns to classify grayscale images of handwritten digits into one of ten classes (`0` through `9`).
 
 ## Dataset
 
-    MNIST Handwritten Digits
+The script loads MNIST through `tensorflow.keras.datasets.mnist`. The dataset is downloaded by Keras if it is not already available locally. Each image is 28 × 28 pixels.
 
-    60,000 training images
+## Model and workflow
 
-    10,000 test images
+1. Load the MNIST training and test splits.
+2. Normalize pixel values from the integer range to floating-point values between 0 and 1 by dividing by `255.0`.
+3. Build a Keras `Sequential` model with:
+   - A `Flatten` layer
+   - A dense layer with 128 units and ReLU activation
+   - A 10-unit output layer with softmax activation
+4. Compile with Adam, sparse categorical cross-entropy, and accuracy.
+5. Train for 20 epochs, reserving 10% of the training data for validation.
+6. Display example images from the training and test arrays.
 
-    Image size: 28 × 28
+## Technology
 
-    Labels: digits 0–9
+- Python
+- TensorFlow / Keras
+- Matplotlib
 
-## Code Workflow
+## Run locally
 
-    Load MNIST dataset
+```bash
+git clone https://github.com/KARTHIKEYAN-GHOST/Handwritten_Digit_Classification_using_TensorFlow_MNIST.git
+cd Handwritten_Digit_Classification_using_TensorFlow_MNIST
 
-    Normalize pixel values
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install tensorflow matplotlib
+python hand_written_classification.py
+```
 
-    Build Sequential model
+Use a Python version supported by the TensorFlow version installed on your operating system.
 
-    Compile model
+## Important shape check
 
-    Train with validation split
+The MNIST arrays loaded by Keras have shape `(samples, 28, 28)`, while the current model declares an input shape of `(28, 28, 1)`. These shapes do not match as written. Before training, either change the `Flatten` input shape to `(28, 28)` or add a channel dimension to both image arrays (for example, `x_tr = x_tr[..., None]` and `x_te = x_te[..., None]`).
 
-    Visualize sample images
+## Output
 
-    Sample Visualization
+After the input shape is corrected, Keras prints training progress for each epoch. The script then displays example training and test images. It currently does not print final test accuracy, generate predictions for selected images, or save the trained model.
 
-## Results (Typical)
+## Possible next steps
 
-    Training Accuracy: ~98%
-
-    Validation Accuracy: ~97%
+Evaluate the model with `model.evaluate(x_te, y_te)`, add a prediction example, and save the model with `model.save(...)` if it needs to be reused.
